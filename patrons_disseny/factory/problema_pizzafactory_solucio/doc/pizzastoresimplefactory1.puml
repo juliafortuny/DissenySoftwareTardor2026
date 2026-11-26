@@ -1,0 +1,49 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Main {
+    {static} + main(args: String[]): void
+}
+
+class PizzaFactory {
+    + orderPizza(type: String): Pizza
+    + createPizza(type: String): Pizza
+}
+
+abstract class Pizza {
+    - name: String
+    - mainIngredient: String
+    + Pizza(name: String, mainIngredient: String)
+    + getName(): String
+    + getMainIngredient(): String
+    + prepare(): void
+    + bake(): void
+    + cut(): void
+    + box(): void
+}
+
+class CheesePizza {
+    + CheesePizza()
+}
+class PepperoniPizza {
+    + PepperoniPizza()
+}
+class ClamPizza {
+    + ClamPizza()
+}
+class VeggiePizza {
+    + VeggiePizza()
+}
+
+Main --> PizzaFactory
+Main ..> Pizza : knows
+PizzaFactory ..> Pizza : knows
+Pizza <|-- CheesePizza
+Pizza <|-- PepperoniPizza
+Pizza <|-- ClamPizza
+Pizza <|-- VeggiePizza
+PizzaFactory ..> CheesePizza : creates
+PizzaFactory ..> PepperoniPizza : creates
+PizzaFactory ..> ClamPizza : creates
+PizzaFactory ..> VeggiePizza : creates
+@enduml

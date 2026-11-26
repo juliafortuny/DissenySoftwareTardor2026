@@ -1,0 +1,91 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Main {
+    {static} + main(args: String[]): void
+}
+
+abstract class PizzaStore {
+    + orderPizza(type: String): Pizza
+    {abstract} + createPizza(type: String): Pizza
+}
+class NapolitanPizzaStore {
+    + createPizza(type: String): Pizza
+}
+class RomanPizzaStore {
+    + createPizza(type: String): Pizza
+}
+
+abstract class Pizza {
+    - name: String
+    - sauce: String
+    - mainIngredient: String
+    + Pizza(name: String, sauce: String, mainIngredient: String)
+    + getName(): String
+    + getSauce(): String
+    + getMainIngredient(): String
+    + prepare(): void
+    {abstract} + shapeDough(): void
+    + bake(): void
+    + cut(): void
+    + box(): void
+}
+abstract class NapolitanPizza {
+    + shapeDough(): void
+    + handStretch(): void
+}
+abstract class RomanPizza {
+    + shapeDough(): void
+    + rollout(): void
+}
+
+class NapolitanCheesePizza {
+    + NapolitanCheesePizza()
+}
+class NapolitanPepperoniPizza {
+    + NapolitanPepperoniPizza()
+}
+class NapolitanClamPizza {
+    + NapolitanClamPizza()
+}
+class NapolitanVeggiePizza {
+    + NapolitanVeggiePizza()
+}
+class RomanCheesePizza {
+    + RomanCheesePizza()
+}
+class RomanPepperoniPizza {
+    + RomanPepperoniPizza()
+}
+class RomanClamPizza {
+    + RomanClamPizza()
+}
+class RomanVeggiePizza {
+    + RomanVeggiePizza()
+}
+
+Main --> NapolitanPizzaStore
+Main --> RomanPizzaStore
+Main ..> Pizza : knows
+PizzaStore ..> Pizza : creates
+PizzaStore <|-- NapolitanPizzaStore
+PizzaStore <|-- RomanPizzaStore
+Pizza <|-- NapolitanPizza
+Pizza <|-- RomanPizza
+NapolitanPizza <|-- NapolitanCheesePizza
+NapolitanPizza <|-- NapolitanPepperoniPizza
+NapolitanPizza <|-- NapolitanClamPizza
+NapolitanPizza <|-- NapolitanVeggiePizza
+RomanPizza <|-- RomanCheesePizza
+RomanPizza <|-- RomanPepperoniPizza
+RomanPizza <|-- RomanClamPizza
+RomanPizza <|-- RomanVeggiePizza
+NapolitanPizzaStore ..> NapolitanCheesePizza : creates
+NapolitanPizzaStore ..> NapolitanPepperoniPizza : creates
+NapolitanPizzaStore ..> NapolitanClamPizza : creates
+NapolitanPizzaStore ..> NapolitanVeggiePizza : creates
+RomanPizzaStore ..> RomanCheesePizza : creates
+RomanPizzaStore ..> RomanPepperoniPizza : creates
+RomanPizzaStore ..> RomanClamPizza : creates
+RomanPizzaStore ..> RomanVeggiePizza : creates
+@enduml

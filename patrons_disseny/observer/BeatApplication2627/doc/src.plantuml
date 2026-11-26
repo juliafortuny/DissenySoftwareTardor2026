@@ -1,0 +1,86 @@
+@startuml
+
+class BeatBar {
+  - {static} {final} serialVersionUID: long = 2
+  ~ thread: Thread
+  + BeatBar()
+  + run(): void
+  + updateBeat(): void
+}
+
+class BeatController {
+  - {static} {volatile} uniqueInstance: BeatController
+  ~ model: BeatModel
+  - BeatController()
+  + {static} getInstance(model: BeatModel): BeatController
+  + start(): void
+  + stop(): void
+  + increaseBPM(): void
+  + decreaseBPM(): void
+  + setBPM(int): void
+}
+
+class BeatModel {
+  ~ sequencer: Sequencer
+  ~ bpm: int = 90
+  ~ sequence: Sequence
+  ~ track: Track
+  + initialize(): void
+  + on(): void
+  + off(): void
+  + setBPM(int): void
+  + getBPM(): int
+  ~ beatEvent(): void
+  + meta(MetaMessage): void
+  + setUpMidi(): void
+  + buildTrackAndStart(): void
+  + makeTracks(int[]): void
+  - makeMetaEvent(MidiEvent, int): MidiEvent
+  + makeEvent(int, int, int, int, int): MidiEvent
+}
+
+class DJTestDrive {
+  + main(String[]): void
+}
+
+class DJView {
+  ~ model: BeatModel
+  ~ controller: BeatController
+  ~ viewFrame: JFrame
+  ~ viewPanel: JPanel
+  ~ bpmOutputLabel: JLabel
+  ~ controlFrame: JFrame
+  ~ controlPanel: JPanel
+  ~ bpmLabel: JLabel
+  ~ bpmTextField: JTextField
+  ~ setBPMButton: JButton
+  ~ increaseBPMButton: JButton
+  ~ decreaseBPMButton: JButton
+  ~ menuBar: JMenuBar
+  ~ menu: JMenu
+  ~ startMenuItem: JMenuItem
+  ~ stopMenuItem: JMenuItem
+    ~ beatBar: BeatBar
+  + DJView(BeatController, BeatModel)
+  + run(): void
+  + createView(): void
+  + createControls(): void
+  + enableStopMenuItem(): void
+  + disableStopMenuItem(): void
+  + enableStartMenuItem(): void
+  + disableStartMenuItem(): void
+  + actionPerformed(ActionEvent): void
+  + updateBPM(int): void
+}
+
+DJTestDrive -[#595959,dashed]down.> BeatModel : "«creates»"
+DJTestDrive -[#595959,dashed]down.> BeatController : "«creates»"
+DJTestDrive -[#595959,dashed]down.> DJView : "«creates»"
+
+BeatController -r-> BeatModel
+DJView -r-> "1" BeatController
+DJView -r-> "1" BeatModel
+DJView .left.> "1" BeatBar: "«creates»"
+DJView -left-> "1" BeatBar: " "
+
+@enduml
