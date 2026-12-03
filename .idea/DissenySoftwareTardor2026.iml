@@ -10,6 +10,7 @@
       <sourceFolder url="file://$MODULE_DIR$/patrons_disseny/strategy/problema_jocrol/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/patrons_disseny/factory/problema_pizzafactory_solucio/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/patrons_disseny/observer/BeatApplication2627/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/patrons_disseny/state/GumballMachine/gumball" isTestSource="false" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

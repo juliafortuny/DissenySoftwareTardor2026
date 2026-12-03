@@ -13,7 +13,7 @@ import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
 
-public class DJView implements ActionListener {
+public class DJView implements ActionListener, ObserverBPM {
     BeatModel model;
     BeatController controller;
     JFrame viewFrame;
@@ -35,6 +35,7 @@ public class DJView implements ActionListener {
     public DJView(BeatController controller, BeatModel model) {
 		this.controller = controller;
 		this.model = model;
+        model.registerObserver(this);
 		// cal registrar els observers (un o dos aquí?)
     }
 

@@ -11,11 +11,12 @@
 
 import javax.sound.midi.*;
 
-public class BeatModel implements  MetaEventListener {
+public class BeatModel implements  MetaEventListener, SubjectBPM {
 	Sequencer sequencer;
 	int bpm = 90;
 	Sequence sequence;
 	Track track;
+	ObserverBPM bpmObserver;
 
 	public void initialize() {
 		setUpMidi();
@@ -130,4 +131,19 @@ public class BeatModel implements  MetaEventListener {
 		}
 		return event;
 	}
+
+	public void registerObserver(ObserverBPM o) {
+		this.bpmObserver = o;
+	}
+
+	public void removeObserver(ObserverBPM o) {
+		this.bpmObserver = null;
+	}
+
+	public void notifyObservers() {
+		if (bpmObserver != null) {
+			bpmObserver.updateBPM(50);
+		}
+	}
+
 }
